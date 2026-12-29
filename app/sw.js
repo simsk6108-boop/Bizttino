@@ -1,5 +1,5 @@
 const C = "bizttino-v1";
-const ASSETS = ["index.html", "manifest.json", "icon-180.png", "icon-512.png"];
+const ASSETS = ["index.html", "styles.css", "background.css", "manifest.json", "icon-180.png", "icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
