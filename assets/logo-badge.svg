@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <circle cx="320" cy="320" r="308" fill="#101418"/>
+  <circle cx="320" cy="320" r="308" fill="none" stroke="#39ed83" stroke-width="4" opacity="0.55"/>
+  <g fill="#ffffff" opacity="0.5" font-family="Georgia, serif" font-size="30">
+    <text x="70" y="110">E=mc²</text>
+    <text x="430" y="96">∫ f(x) dx</text>
+    <text x="52" y="300">F=IR</text>
+    <text x="470" y="300">sin θ</text>
+    <text x="90" y="540">log x</text>
+    <text x="420" y="548">lim x→0</text>
+    <text x="240" y="78">a²+b²=c²</text>
+  </g>
+  <text x="320" y="372" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="300" font-weight="900" fill="#22c55e" letter-spacing="-10">20</text>
+  <text x="320" y="492" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="92" font-weight="700" fill="#ffffff">بیستینو</text>
+  <text x="320" y="552" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" letter-spacing="8" fill="#39ed83">bizttino</text>
+</svg>
