@@ -1,0 +1,9 @@
+node_modules/
+release/
+www/
+android/
+build/icon.png
+app/icon-180.png
+app/icon-512.png
+.DS_Store
+*.log
