@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="70%" cy="15%" r="110%">
+      <stop offset="0%" stop-color="#0b2a52"/>
+      <stop offset="55%" stop-color="#06142a"/>
+      <stop offset="100%" stop-color="#020812"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity="0.16" font-family="Georgia, serif" font-size="30">
+    <text x="34" y="66">E=mc²</text>
+    <text x="330" y="58">πr²</text>
+    <text x="300" y="128">a²+b²=c²</text>
+    <text x="28" y="452">F=ma</text>
+    <text x="330" y="462">sin θ</text>
+    <text x="170" y="486">Δ=b²−4ac</text>
+  </g>
+  <text x="256" y="356" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="285" font-weight="900" fill="#39ed83" letter-spacing="-18">20</text>
+  <polyline points="292,278 348,336 452,196" fill="none" stroke="#ffffff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
