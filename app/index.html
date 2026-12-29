@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06142a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بیستینو">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>برنامه‌ریزی هفتگی بیستینو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="background.css">
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+
+<div id="app">
+  <header class="glass">
+    <div class="logo">
+      <img src="logo.png" alt="لوگو" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="25" fill="#082044"/>
+        <text x="50" y="55" text-anchor="middle" fill="#39ed83" font-family="Arial" font-size="43" font-weight="900">20</text>
+        <text x="50" y="78" text-anchor="middle" fill="#f3f8ff" font-family="Tahoma" font-size="13" font-weight="900">بیستینو</text>
+      </svg>
+    </div>
+    <div class="identity">
+      <label for="name">نام و نام خانوادگی</label>
+      <input id="name" type="text" autocomplete="off" placeholder="نام خود را بنویسید">
+    </div>
+    <div class="hw"><div class="nr"><div class="now" id="now"></div></div><div class="hactions"><select id="lang" aria-label="Language"><option value="en">English</option><option value="fa">فارسی</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ru">Русский</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
+      <button class="ib eo opt" id="btnAdd" title="افزودن درس">+</button>
+      <button class="ib eo opt" id="btnSedit" title="حذف درس">✎</button>
+      <button class="ib pdf" id="btnPdfTop" title="PDF">PDF</button>
+      <button class="ib" id="btnHelp" title="راهنما و پشتیبان">؟</button></div></div>
+  </header>
+
+  <section class="toolbar glass">
+    <div class="cg eo"><label for="cols">پارت‌ها</label><input id="cols" type="number" min="1" max="14" value="6"></div>
+    <div class="cg eo"><label for="pref">عنوان</label>
+      <select id="pref"><option value="پارت">پارت</option><option value="زنگ">زنگ</option><option value="بازه">بازه</option><option value="جلسه">جلسه</option></select>
+    </div>
+    <button class="btn p eo" id="btnApply">اعمال</button>
+    <button class="btn fin" id="btnState">نهایی‌کردن برنامه</button>
+    <div class="cg wnav"><button class="btn" id="wPrev" dir="ltr" aria-label="هفته قبل">›</button><button class="btn" id="wLabel"></button><button class="btn" id="wNext" dir="ltr" aria-label="هفته بعد">‹</button></div>
+    <button class="btn eo" id="btnCopy">کپی هفته قبل</button>
+    <button class="btn d eo" id="btnClear">پاک‌کردن</button>
+    <div class="fstat">برنامه نهایی و قفل است</div>
+    <button class="btn pdf" id="btnPdf">دانلود PDF</button>
+  </section>
+
+  <main id="board" class="glass sheer"><div id="grid"></div></main>
+  <section id="dock" class="glass" aria-label="درس‌ها"></section>
+  <div id="stats"></div>
+</div>
+
+<div id="ghost"></div>
+<div id="toast"></div>
+<div id="print"></div>
+
+<div class="ov" id="ovTime">
+  <section class="sheet glass">
+    <h2 id="timeTitle">ثبت زمان مطالعه</h2>
+    <p>زمان را دستی وارد کن یا با کرنومتر زنده بشمار. بعد از ثبت با اعداد پهن سفید نمایش داده می‌شود.</p>
+    <div class="te">
+      <div class="tu"><label>ساعت</label><input class="ti" id="tHour" type="number" min="0" max="99" inputmode="numeric" value="0"></div>
+      <div class="tsep">:</div>
+      <div class="tu"><label>دقیقه</label><input class="ti" id="tMin" type="number" min="0" max="59" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="sw">
+      <div class="sw-val" id="swVal">00:00</div>
+      <button class="btn p" id="btnSw">شروع کرنومتر</button>
+    </div>
+    <div class="qt">
+      <button data-t="00:30">۳۰ دقیقه</button><button data-t="00:45">۴۵ دقیقه</button>
+      <button data-t="01:00">۱ ساعت</button><button data-t="01:30">۱:۳۰</button><button data-t="02:00">۲ ساعت</button>
+      <button class="sum" id="btnSumParts" style="display:none">جمع زمان درس‌ها</button>
+    </div>
+    <div class="sa three">
+      <button class="btn p" id="btnSaveTime">ثبت زمان</button>
+      <button class="btn d" id="btnClearTime">پاک‌کردن</button>
+      <button class="btn" id="btnCloseTime">انصراف</button>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="ovNote">
+  <section class="sheet glass">
+    <h2 id="noteTitle">توضیحات درس</h2>
+    <p>بعد از ذخیره، ستاره سفید درخشان روی گوشه مکعب ظاهر می‌شود.</p>
+    <div class="tags" id="tagRow" role="group" aria-label="نوع کار"></div>
+    <button class="btn dn" id="btnDone" type="button"></button>
+    <label class="slbl" for="noteText">توضیحات این پارت</label>
+    <textarea id="noteText" maxlength="1500" placeholder="مثلاً: تمرین‌های ۱۲ تا ۲۵ فصل سوم، مرور نکات آزمون…"></textarea>
+    <div class="sa three">
+      <button class="btn p" id="btnSaveNote">ذخیره</button>
+      <button class="btn d" id="btnClearNote">حذف توضیحات</button>
+      <button class="btn" id="btnCloseNote">انصراف</button>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="ovConfirm">
+  <section class="sheet glass">
+    <h2>نهایی‌کردن برنامه</h2>
+    <p>نهایی‌کردن هیچ اطلاعاتی را پاک نمی‌کند؛ فقط چیدمان قفل می‌شود.</p>
+    <div class="clist">
+      <span>• نوار درس‌ها مخفی می‌شود.</span>
+      <span>• جابه‌جایی و حذف بسته می‌شود.</span>
+      <span>• روی هر درس، دکمهٔ ثبت زمان و کرنومتر فعال می‌شود.</span>
+      <span>• ستون «زمان نهایی مطالعه» فعال می‌شود.</span>
+      <span>• لمس درس، توضیحات آن را باز می‌کند.</span>
+      <span>• با دکمه «ویرایش» همه‌چیز برمی‌گردد.</span>
+    </div>
+    <div class="sa">
+      <button class="btn fin" id="btnConfirmFin">نهایی کن</button>
+      <button class="btn" id="btnCancelFin">انصراف</button>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="ovPdf">
+  <section class="sheet glass">
+    <h2>دانلود PDF و پرینت</h2>
+    <p>خروجی A4 افقی ساخته می‌شود. در اندروید «Save as PDF» و در آیفون Save to Files را بزن.</p>
+    <label class="slbl" for="pScope">هفته‌های خروجی</label>
+    <select id="pScope" style="width:100%"><option value="cur">فقط هفته فعلی</option><option value="all">همه هفته‌های پرشده</option></select>
+    <label class="slbl" for="pMode">نوع چاپ</label>
+    <select id="pMode" style="width:100%"><option value="color">رنگی</option><option value="eco">کم‌مصرف و مناسب پرینتر</option></select>
+    <label class="slbl" for="pNotes">توضیحات درس‌ها</label>
+    <select id="pNotes" style="width:100%"><option value="yes">توضیحات هم چاپ شود</option><option value="no">فقط ستاره</option></select>
+    <div class="sa">
+      <button class="btn p" id="btnMakePdf">ساخت PDF</button>
+      <button class="btn" id="btnClosePdf">بستن</button>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="ovHelp">
+  <section class="sheet glass">
+    <h2>راهنمای برنامه</h2>
+    <ol class="hlist" id="hl"></ol>
+    <label class="slbl">پشتیبان‌گیری (مهم)</label>
+    <p>داده‌ها فقط روی همین گوشی ذخیره می‌شود. برای جابه‌جایی به گوشی دیگر یا جلوگیری از گم‌شدن، یک فایل پشتیبان بگیر.</p>
+    <div class="sa">
+      <button class="btn p" id="btnExport">ذخیره فایل پشتیبان</button>
+      <button class="btn" id="btnImport">بازگردانی از فایل</button>
+    </div>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden>
+    <p>برای نصب آفلاین، کنار index.html دو فایل manifest.json و sw.js بساز. هر بار فایل را عوض کردی عدد نسخه را بالا ببر.</p>
+    <pre>sw.js  →  const C = "plan-v10";</pre>
+    <div class="sa"><button class="btn p" id="btnCloseHelp">متوجه شدم</button></div>
+  </section>
+</div>
+
+<script>var LANG=localStorage.getItem("bz.lang")||"en",LOC={en:"en-US",fa:"fa-IR",zh:"zh-CN",hi:"hi-IN",ru:"ru-RU",ko:"ko-KR",ja:"ja-JP"}[LANG];document.documentElement.lang=LANG;var TZ={en:"Europe/London",fa:"Asia/Tehran",zh:"Asia/Shanghai",hi:"Asia/Kolkata",ru:"Europe/Moscow",ko:"Asia/Seoul",ja:"Asia/Tokyo"}[LANG],FA=LANG==="fa";</script>
+<script>
+"use strict";
+var DAYS=["شنبه","یک‌شنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنج‌شنبه","جمعه"];
+var PAL=["#3b82f6","#ef4444","#8b5cf6","#6366f1","#06b6d4","#eab308","#22c55e","#10b981","#f97316","#64748b","#ec4899","#14b8a6"];
+var DEF=["ریاضی","فارسی","هندسه","گسسته","زبان","عربی","دینی","زیست","شیمی","فیزیک"];
+var FORMULAS=[
+ {t:"E = mc²",c:"m"},{t:"a² + b² = c²",c:"m"},{t:"∫ x² dx = x³⁄3",c:""},
+ {t:"sin²θ + cos²θ = 1",c:""},{t:"F = ma",c:"m"},{t:"x = (−b ± √Δ)⁄2a",c:"m"},
+ {t:"PV = nRT",c:"c"},{t:"v = λf",c:""},{t:"lim x→0 sinx⁄x = 1",c:""},
+ {t:"Δ = b² − 4ac",c:""},{t:"W = F·d",c:""},{t:"2H₂ + O₂ → 2H₂O",c:"c"},
+ {t:"q = mcΔT",c:"c"},{t:"p = mv",c:""},{t:"ΣF = 0",c:""},{t:"a = Δv⁄Δt",c:"m"},
+ {t:"log(xy) = logx + logy",c:""},{t:"Nₐ = 6.022×10²³",c:"c"},{t:"f(x) = ax + b",c:""},
+ {t:"C₆H₁₂O₆",c:"c"},{t:"P = I·V",c:""},{t:"T = 2π√(L⁄g)",c:"m"},
+ {t:"NaOH → Na⁺ + OH⁻",c:"c"},{t:"Eₖ = ½mv²",c:"m"},{t:"tanθ = sinθ⁄cosθ",c:""},
+ {t:"d = v₀t + ½at²",c:"m"},{t:"pH = −log[H⁺]",c:"c"},{t:"n! = n(n−1)!",c:""},
+ {t:"λ = h⁄p",c:""},{t:"Σ(1→n) = n(n+1)⁄2",c:""},{t:"CH₄ + 2O₂ → CO₂ + 2H₂O",c:"c"},
+ {t:"Q = mLf",c:"c"},{t:"cos2θ = 1 − 2sin²θ",c:""},{t:"R = ρL⁄A",c:""}
+];
+
+var $=function(id){return document.getElementById(id);};
+var grid=$("grid"),dock=$("dock"),board=$("board"),ghost=$("ghost");
+var S=load(),selected=null,sedit=false,lastDrag=0,timeTarget=null,noteTarget=null;
+
+function load(){
+  try{var r=JSON.parse(localStorage.getItem("biztino.v1"));if(r&&r.weeks)return migrate(r);}catch(e){}
+  return migrate({cols:6,pref:"پارت",week:"1",name:"",finalized:false,run:null,
+    subs:DEF.map(function(n,i){return{n:n,c:PAL[i%PAL.length]};}),heads:{},weeks:{},times:{},daytimes:{},notes:{}});
+}
+function migrate(r){
+  if(!r.times)r.times={};if(!r.daytimes)r.daytimes={};if(!r.notes)r.notes={};if(!r.heads)r.heads={};
+  if(!r.subs)r.subs=DEF.map(function(n,i){return{n:n,c:PAL[i%PAL.length]};});
+  var cur=sat(today());
+  ["1","2","3","4"].forEach(function(n){var id=wid(addD(cur,(n-1)*7));
+    if(r.weeks[n]){r.weeks[id]=r.weeks[n];delete r.weeks[n];}
+    [r.notes,r.times,r.daytimes,r.heads].forEach(function(m){Object.keys(m).forEach(function(k){if(k.indexOf(n+"-")===0){m[id+k.slice(1)]=m[k];delete m[k];}});});
+    if(r.run&&r.run.key&&r.run.key.indexOf(n+"-")===0)r.run.key=id+r.run.key.slice(1);});
+  r.week=wid(cur);
+  if(typeof r.finalized!=="boolean")r.finalized=false;if(!("run" in r))r.run=null;return r;
+}
+function save(){try{localStorage.setItem("biztino.v1",JSON.stringify(S));}catch(e){toast("حافظه پر است");}}
+function sat(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-(x.getDay()+1)%7);return x;}
+function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function ymd(d){return String(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate());}
+function wid(d){return "w"+ymd(d);}
+function wdate(id){return new Date(+id.slice(1,5),+id.slice(5,7)-1,+id.slice(7,9),12);}
+function jal(d,o){return new Intl.DateTimeFormat(LOC+"-u-ca-"+(FA?"persian":"gregory"),o||{day:"numeric",month:FA?"long":"short"}).format(d);}
+function today(){var p={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value;});return new Date(p.year,p.month-1,p.day,12);}
+function jyear(d){return jal(d,{year:"numeric"}).replace(/\s*(AP|ه\.ش\.)/,"");}
+function weekLabel(id){var a=wdate(id),b=addD(a,6);if(!FA)return new Intl.DateTimeFormat(LOC+"-u-ca-gregory",{year:"numeric",month:"short",day:"numeric"}).formatRange(a,b);return jal(a)+" تا "+jal(b)+" "+jyear(b);}
+function dayName(d){return DAYS[(d.getDay()+1)%7];}
+function goWeek(id){S.week=id;save();renderGrid();}
+function wk(){S.weeks[S.week]=S.weeks[S.week]||{};return S.weeks[S.week];}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("show");},1600);}
+function colorOf(n){var s=S.subs.find(function(x){return x.n===n;});return s?s.c:"#64748b";}
+function justDragged(){return Date.now()-lastDrag<340;}
+function fa(n){return String(n).replace(/[0-9]/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d];});}
+function pad(n){return(n<10?"0":"")+n;}
+function dateStr(){var d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
+function shade(hex,p){
+  var n=parseInt(hex.slice(1),16),r=(n>>16)+p,g=(n>>8&255)+p,b=(n&255)+p;
+  r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
+  return"#"+(0x1000000+r*0x10000+g*0x100+b).toString(16).slice(1);
+}
+
+/* ---------- پس‌زمینه فرمول‌ها ---------- */
+/* ---------- کرنومتر ---------- */
+function runSeconds(){return S.run?S.run.base+Math.max(0,Math.floor((Date.now()-S.run.startedAt)/1000)):0;}
+function fmtSW(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h>0?(h+":"+pad(m)+":"+pad(s)):(pad(m)+":"+pad(s));}
+function secToHHMM(sec){var m=Math.round(sec/60),h=Math.floor(m/60);m=m%60;return pad(h)+":"+pad(m);}
+function runMatch(kind,key){return S.run&&S.run.kind===kind&&S.run.key===key;}
+function startRun(kind,key,baseSec){S.run={kind:kind,key:key,base:baseSec,startedAt:Date.now()};save();}
+function pauseRun(){
+  if(!S.run)return;
+  var val=secToHHMM(runSeconds());
+  if(S.run.kind==="part")S.times[S.run.key]=val;else S.daytimes[S.run.key]=val;
+  S.run=null;save();
+}
+function tick(){
+  if(!S.run)return;
+  var sec=runSeconds(),live=fmtSW(sec);
+  var el=grid.querySelector('.cv[data-run="'+S.run.kind+'-'+S.run.key+'"]');
+  if(el)el.textContent=live;
+  if($("ovTime").classList.contains("open")&&timeTarget&&runMatch(timeTarget.kind,timeTarget.key)){
+    $("swVal").textContent=live;$("swVal").classList.add("live");
+  }
+}
+setInterval(tick,1000);
+
+/* ---------- نوار درس‌ها ---------- */
+function renderDock(){
+  dock.innerHTML="";
+  S.subs.forEach(function(s,i){
+    var c=document.createElement("div");
+    c.className="chip"+(selected===s.n?" sel":"");
+    c.style.setProperty("--c",s.c);
+    c.style.background="linear-gradient(145deg,"+s.c+","+shade(s.c,-28)+")";
+    c.innerHTML='<span>'+s.n+'</span><span class="del">×</span>';
+    c.querySelector(".del").addEventListener("click",function(ev){
+      ev.stopPropagation();
+      S.subs.splice(i,1);if(selected===s.n)selected=null;save();renderDock();stats();
+    });
+    c.addEventListener("pointerdown",function(ev){startDrag(ev,s.n,null,c);});
+    dock.appendChild(c);
+  });
+  document.body.classList.toggle("pick",!!selected);
+}
+
+/* ---------- جدول ---------- */
+function renderGrid(){
+  var n=S.cols,fin=S.finalized;
+  grid.style.gridTemplateColumns="84px repeat("+n+",minmax(116px,1fr))"+(fin?" 150px":"");
+  grid.innerHTML="";
+  var corner=document.createElement("div");
+  corner.className="cell hd dy corner";corner.textContent="روز / پارت";grid.appendChild(corner);
+  for(var i=0;i<n;i++){
+    var h=document.createElement("div");h.className="cell hd";
+    {
+      var ht=document.createElement("div");ht.className="htitle";ht.contentEditable=String(!fin);
+      ht.textContent=S.heads[S.week+"-"+i]||(S.pref+" "+fa(i+1));
+      (function(idx,el){el.addEventListener("blur",function(){if(el.textContent===el.dataset.tr)return;S.heads[S.week+"-"+idx]=el.textContent.trim()||(S.pref+" "+fa(idx+1));save();});})(i,ht);
+      h.appendChild(ht);
+    }
+    grid.appendChild(h);
+  }
+  if(fin){
+    var th=document.createElement("div");th.className="cell hd thead th2";
+    th.innerHTML="زمان نهایی<br>مطالعه";grid.appendChild(th);
+  }
+  DAYS.forEach(function(d,di){
+    var dc=document.createElement("div");dc.className="cell dy";var date=addD(wdate(S.week),di),dk=ymd(date);dc.innerHTML=d+'<small>'+jal(date)+'</small>';grid.appendChild(dc);
+    for(var j=0;j<n;j++){
+      var cell=document.createElement("div");cell.className="cell slot";cell.dataset.key=di+"-"+j;
+      (function(cl){cl.addEventListener("click",function(){if(justDragged()||S.finalized)return;place(cl.dataset.key,cl);});})(cell);
+      paint(cell);grid.appendChild(cell);
+    }
+    if(fin){
+      var tc=document.createElement("div");tc.className="cell tcell th2";tc.dataset.day=di;
+      renderDayTime(tc,di);grid.appendChild(tc);
+    }
+  });
+  $("wLabel").textContent=weekLabel(S.week);
+  stats();
+}
+function renderDayTime(tc,di){
+  var key=S.week+"-d"+di,v=S.daytimes[key],running=runMatch("day",key);
+  if(v||running){
+    var clock=document.createElement("div");clock.className="clock"+(running?" run":"");
+    var disp=running?fmtSW(runSeconds()):v;
+    clock.innerHTML='<div class="cv'+(running?" live":"")+'" data-run="day-'+key+'">'+disp+'</div><div class="cc">'+(running?"در حال شمارش":"زمان نهایی مطالعه")+'</div>';
+    tc.appendChild(clock);
+  }else{
+    var ph=document.createElement("div");ph.className="tph";ph.textContent="زمان نهایی مطالعه";
+    tc.appendChild(ph);
+  }
+  tc.addEventListener("click",function(){openTime("day",key,"زمان نهایی مطالعه "+DAYS[di],S.daytimes[key]);});
+}
+function paint(cell){
+  var key=cell.dataset.key,v=wk()[key];
+  cell.innerHTML="";cell.classList.toggle("empty",!v);
+  if(!v){var e=document.createElement("span");e.className="eh";e.textContent="خالی";cell.appendChild(e);return;}
+  var col=colorOf(v.n),nkey=S.week+"-"+key,hasNote=!!(S.notes[nkey]&&S.notes[nkey].trim());
+  var b=document.createElement("div");b.className="blk"+(v.done?" done":"");
+  b.style.setProperty("--c",col);
+  b.style.background="linear-gradient(145deg,"+col+","+shade(col,-30)+")";
+  b.innerHTML='<span class="bn">'+v.n+'</span>'+badges(v,"tb")+'<span class="rm">×</span><span class="star'+(hasNote?" on":"")+'">★</span>';
+  b.querySelector(".rm").addEventListener("click",function(ev){
+    ev.stopPropagation();if(S.finalized)return;
+    delete wk()[key];delete S.notes[nkey];delete S.times[nkey];save();paint(cell);stats();toast("حذف شد");
+  });
+  b.addEventListener("click",function(ev){
+    ev.stopPropagation();if(justDragged())return;
+    openNote(nkey,v.n);
+  });
+  b.addEventListener("pointerdown",function(ev){if(S.finalized)return;startDrag(ev,v.n,key,b);});
+  if(S.finalized){
+    var run=runMatch("part",nkey),tb=document.createElement("button");tb.type="button";tb.className="bt"+(run?" run":"");
+    tb.innerHTML=ico('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>')+'<span class="cv'+(run?" live":"")+'" data-run="part-'+nkey+'">'+(run?fmtSW(runSeconds()):(S.times[nkey]||"زمان"))+'</span>';
+    tb.addEventListener("click",function(ev){ev.stopPropagation();openTime("part",nkey,"زمان مطالعه "+v.n,S.times[nkey]);});
+    b.appendChild(tb);
+  }
+  cell.appendChild(b);
+}
+function place(key,cell){
+  if(!selected)return;
+  delete S.notes[S.week+"-"+key];delete S.times[S.week+"-"+key];wk()[key]={n:selected,done:false};save();paint(cell);stats();toast(selected+" ثبت شد");
+}
+function cellByKey(k){return grid.querySelector('.slot[data-key="'+k+'"]');}
+function dropOn(x,y,name,fromKey){
+  var el=document.elementFromPoint(x,y),slot=el&&el.closest?el.closest(".slot"):null;
+  if(!slot){toast("روی یکی از خانه‌های جدول رها کن");return;}
+  var to=slot.dataset.key,w=wk();
+  if(fromKey){
+    if(to===fromKey)return;
+    var tmp=w[to]||null,nFrom=S.week+"-"+fromKey,nTo=S.week+"-"+to;
+    var noteFrom=S.notes[nFrom],noteTo=S.notes[nTo],tFrom=S.times[nFrom],tTo=S.times[nTo];
+    if(tFrom)S.times[nTo]=tFrom;else delete S.times[nTo];
+    if(tmp&&tTo)S.times[nFrom]=tTo;else delete S.times[nFrom];
+    w[to]=w[fromKey];
+    if(tmp)w[fromKey]=tmp;else delete w[fromKey];
+    if(noteFrom)S.notes[nTo]=noteFrom;else delete S.notes[nTo];
+    if(tmp&&noteTo)S.notes[nFrom]=noteTo;else delete S.notes[nFrom];
+    save();var a=cellByKey(fromKey);if(a)paint(a);paint(slot);stats();toast("جابه‌جا شد");
+  }else{
+    if(w[to]&&w[to].n===name)return;delete S.notes[S.week+"-"+to];delete S.times[S.week+"-"+to];w[to]={n:name,done:false};save();paint(slot);stats();toast(name+" ثبت شد");
+  }
+}
+
+/* ---------- کشیدن و رها کردن ---------- */
+function startDrag(e,name,fromKey,el){
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  if(e.target.closest&&(e.target.closest(".del")||e.target.closest(".rm")))return;
+  var pid=e.pointerId,sx=e.clientX,sy=e.clientY,mode="idle",last={x:sx,y:sy},prev={x:sx,y:sy};
+  var scroller=fromKey?board:dock,gRafD=0,pending=null,lastHot=null;
+  var hold=setTimeout(function(){if(mode==="idle")begin();},240);
+  function begin(){
+    mode="drag";var col=colorOf(name);
+    ghost.innerHTML='<div class="blk" style="--c:'+col+';background:linear-gradient(145deg,'+col+','+shade(col,-30)+')">'+name+'</div>';
+    ghost.style.display="block";    ghost.style.transform="translate3d("+(last.x-56)+"px,"+(last.y-30)+"px,0)";
+    if(el)el.classList.add("lift");
+    if(navigator.vibrate)navigator.vibrate(8);
+  }
+  function frame(){
+    gRafD=0;if(!pending)return;
+    var p=pending;pending=null;
+    ghost.style.transform="translate3d("+(p.x-56)+"px,"+(p.y-30)+"px,0)";
+    var t=document.elementFromPoint(p.x,p.y),s=t&&t.closest?t.closest(".slot"):null;
+    if(s!==lastHot){if(lastHot)lastHot.classList.remove("hot");if(s)s.classList.add("hot");lastHot=s;}
+    var b=board.getBoundingClientRect(),m=46;
+    if(p.y<b.top+m)board.scrollTop-=13;else if(p.y>b.bottom-m)board.scrollTop+=13;
+    if(p.x<b.left+m)board.scrollLeft-=13;else if(p.x>b.right-m)board.scrollLeft+=13;
+  }
+  function move(ev){
+    if(ev.pointerId!==pid)return;
+    var dx=ev.clientX-sx,dy=ev.clientY-sy;
+    if(mode==="idle"){
+      if(Math.hypot(dx,dy)<9){prev={x:ev.clientX,y:ev.clientY};return;}
+      clearTimeout(hold);
+      if(!fromKey&&Math.abs(dy)>Math.abs(dx))begin();else mode="scroll";
+    }
+    if(mode==="scroll"){scroller.scrollLeft-=(ev.clientX-prev.x);scroller.scrollTop-=(ev.clientY-prev.y);prev={x:ev.clientX,y:ev.clientY};return;}
+    ev.preventDefault();
+    last={x:ev.clientX,y:ev.clientY};prev=last;pending=last;
+    if(!gRafD)gRafD=requestAnimationFrame(frame);
+  }
+  function finish(ev){
+    if(ev&&ev.pointerId!==pid)return;
+    clearTimeout(hold);
+    document.removeEventListener("pointermove",move);
+    document.removeEventListener("pointerup",finish);
+    document.removeEventListener("pointercancel",finish);
+    if(gRafD)cancelAnimationFrame(gRafD);
+    ghost.style.display="none";
+    if(lastHot)lastHot.classList.remove("hot");
+    if(el)el.classList.remove("lift");
+    if(mode==="drag"){
+      var p=(ev&&ev.clientX!=null)?{x:ev.clientX,y:ev.clientY}:last;
+      dropOn(p.x,p.y,name,fromKey);lastDrag=Date.now();return;
+    }
+    if(mode==="scroll"){lastDrag=Date.now();return;}
+    if(!fromKey){selected=(selected===name)?null:name;renderDock();stats();if(selected)toast(name+" انتخاب شد، روی خانه خالی بزن");}
+  }
+  document.addEventListener("pointermove",move,{passive:false});
+  document.addEventListener("pointerup",finish);
+  document.addEventListener("pointercancel",finish);
+}
+
+function stats(){
+  var v=Object.values(wk()),done=v.filter(function(x){return x.done;}).length;
+  var base=weekLabel(S.week)+" • "+fa(v.length)+" پارت چیده شده • "+fa(done)+" خوانده شده • "+fa(S.cols*7-v.length)+" خانه خالی";
+  $("stats").innerHTML=(!S.finalized&&selected)?("<b>"+selected+"</b> انتخاب شده، روی خانه خالی بزن • "+base):base;
+}
+
+/* ---------- پنجره زمان، کرنومتر و جمع پارت‌ها ---------- */
+function openTime(kind,key,title,val){
+  timeTarget={kind:kind,key:key};
+  $("timeTitle").textContent=title;
+  var h=0,m=0;if(val){var p=val.split(":");h=+p[0]||0;m=+p[1]||0;}
+  $("tHour").value=h;$("tMin").value=m;
+  $("btnSumParts").style.display=(kind==="day")?"":"none";
+  updateSwUi();
+  $("ovTime").classList.add("open");
+}
+function updateSwUi(){
+  var running=timeTarget&&runMatch(timeTarget.kind,timeTarget.key);
+  $("swVal").textContent=running?fmtSW(runSeconds()):"00:00";
+  $("swVal").classList.toggle("live",!!running);
+  $("btnSw").textContent=running?"توقف و ثبت":"شروع کرنومتر";
+}
+function saveTime(){
+  if(!timeTarget)return;
+  if(runMatch(timeTarget.kind,timeTarget.key))S.run=null;
+  var h=Math.max(0,Math.min(99,+$("tHour").value||0)),m=Math.max(0,Math.min(59,+$("tMin").value||0));
+  var val=pad(h)+":"+pad(m);
+  if(timeTarget.kind==="part")S.times[timeTarget.key]=val;else S.daytimes[timeTarget.key]=val;
+  save();renderGrid();$("ovTime").classList.remove("open");toast("زمان ثبت شد");
+}
+function clearTime(){
+  if(!timeTarget)return;
+  if(runMatch(timeTarget.kind,timeTarget.key))S.run=null;
+  if(timeTarget.kind==="part")delete S.times[timeTarget.key];else delete S.daytimes[timeTarget.key];
+  save();renderGrid();$("ovTime").classList.remove("open");toast("زمان پاک شد");
+}
+function sumParts(){
+  if(!timeTarget||timeTarget.kind!=="day")return;
+  var total=0;
+  for(var j=0;j<S.cols;j++){
+    var v=S.times[S.week+"-"+timeTarget.key.split("-d")[1]+"-"+j];
+    if(v){var p=v.split(":");total+=((+p[0]||0)*60)+(+p[1]||0);}
+  }
+  if(!total){toast("هنوز زمانی برای درس‌های این روز ثبت نشده");return;}
+  $("tHour").value=Math.floor(total/60);$("tMin").value=total%60;
+  toast("مجموع درس‌ها: "+fa(Math.floor(total/60))+" ساعت و "+fa(total%60)+" دقیقه");
+}
+
+/* ---------- توضیحات ---------- */
+var TAGS=[["test","تست",'<path d="M9 3h6v4H9zM9 5H5v16h14V5h-4M8.5 14l2.5 2.5 4.5-5"/>'],["video","ویدیو",'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'],["review","مرور",'<path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5M4 13a8 8 0 0 0 14 5l2-2m0 5v-5h-5"/>']];
+function ico(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';}
+function badges(v,cls){var h=TAGS.filter(function(t){return (v.tags||[]).indexOf(t[0])>-1;}).map(function(t){return ico(t[2]);}).join("");return h?'<span class="'+cls+'">'+h+'</span>':"";}
+function noteBlock(){var p=noteTarget.split("-");return (S.weeks[p[0]]||{})[p[1]+"-"+p[2]];}
+function syncOpts(){var v=noteBlock()||{},d=$("btnDone");$("tagRow").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",(v.tags||[]).indexOf(b.dataset.tag)>-1);});d.setAttribute("aria-pressed",!!v.done);d.textContent=v.done?"خوانده شد ✓":"علامت خوانده‌شده";}
+function dropNotes(w){Object.keys(S.notes).forEach(function(k){if(k.indexOf(w+"-")===0)delete S.notes[k];});Object.keys(S.times).forEach(function(k){if(k.indexOf(w+"-")===0&&k.split("-").length===3)delete S.times[k];});}
+$("tagRow").innerHTML=TAGS.map(function(t){return '<button type="button" data-tag="'+t[0]+'">'+ico(t[2])+t[1]+'</button>';}).join("");
+$("tagRow").addEventListener("click",function(e){var b=e.target.closest("button"),v=noteBlock();if(!b||!v)return;var a=v.tags||[],i=a.indexOf(b.dataset.tag);if(i>-1)a.splice(i,1);else a.push(b.dataset.tag);v.tags=a;save();refreshStars();syncOpts();});
+$("btnDone").addEventListener("click",function(){var v=noteBlock();if(!v)return;v.done=!v.done;save();refreshStars();stats();syncOpts();});
+function openNote(nkey,name){
+  noteTarget=nkey;$("noteTitle").textContent="توضیحات "+name;
+  $("noteText").value=S.notes[nkey]||"";$("ovNote").classList.add("open");
+  syncOpts();
+}
+function saveNote(){
+  if(!noteTarget)return;
+  var t=$("noteText").value.trim();
+  if(t)S.notes[noteTarget]=t;else delete S.notes[noteTarget];
+  save();refreshStars();$("ovNote").classList.remove("open");toast(t?"توضیحات ذخیره شد":"توضیحات حذف شد");
+}
+function clearNote(){
+  if(!noteTarget)return;delete S.notes[noteTarget];save();refreshStars();
+  $("ovNote").classList.remove("open");toast("توضیحات حذف شد");
+}
+function refreshStars(){grid.querySelectorAll(".slot").forEach(function(c){paint(c);});}
+
+/* ---------- نهایی و ویرایش ---------- */
+function setFinalized(on){
+  if(!on&&S.run)pauseRun();
+  S.finalized=on;save();
+  document.body.classList.toggle("fin",on);
+  var btn=$("btnState");
+  if(on){btn.textContent="ویرایش";btn.className="btn ed";selected=null;}
+  else{btn.textContent="نهایی‌کردن برنامه";btn.className="btn fin";}
+  renderDock();renderGrid();
+}
+
+/* ---------- PDF ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function weekHasData(w){return S.weeks[w]&&Object.keys(S.weeks[w]).length>0;}
+function buildPrint(weeks,mode,showNotes){
+  var n=S.cols,who=(S.name||"").trim(),html="";
+  var wm="";for(var k=0;k<60;k++)wm+=FORMULAS[k%FORMULAS.length].t+"  ";
+  weeks.forEach(function(w){
+    var data=S.weeks[w]||{},count=Object.keys(data).length;
+    var done=Object.values(data).filter(function(x){return x.done;}).length;
+    var t='<div class="pp '+mode+'"><div class="pwm">'+wm+'</div><div class="pc">';
+    t+='<div class="ph"><h1>برنامه هفتگی بیستینو — '+weekLabel(w)+'</h1><div class="pm">'+(who?esc(who)+" • ":"")+fa(count)+' پارت • '+fa(done)+' خوانده شده</div></div>';
+    t+='<table class="pt"><thead><tr><th class="dh">روز</th>';
+    for(var i=0;i<n;i++){
+      
+      t+='<th>'+esc(S.heads[w+"-"+i]||(S.pref+" "+fa(i+1)))+'</th>';
+    }
+    t+='<th class="th2">زمان نهایی مطالعه</th></tr></thead><tbody>';
+    var list=[];
+    DAYS.forEach(function(d,di){
+      var pd=addD(wdate(w),di);t+='<tr><th class="dh">'+d+'<br><span style="font-size:8pt">'+jal(pd)+'</span>'+'</th>';
+      for(var j=0;j<n;j++){
+        var v=data[di+"-"+j];
+        if(v){
+          var col=colorOf(v.n),nkey=w+"-"+di+"-"+j,hasNote=!!(S.notes[nkey]&&S.notes[nkey].trim());
+          var st=mode==="eco"?("border-right-color:"+col):("background:linear-gradient(145deg,"+col+","+shade(col,-30)+")");
+          t+='<td><div class="pb" style="'+st+'">'+(hasNote?'<span class="ps">★</span>':"")+badges(v,"ptb")+esc(v.n)+(v.done?" ✓":"")+(S.times[nkey]?'<span class="ptm">'+S.times[nkey]+'</span>':"")+'</div></td>';
+          if(hasNote)list.push({d:d,s:v.n,p:fa(j+1),txt:S.notes[nkey]});
+        }else t+='<td></td>';
+      }
+      var dt=S.daytimes[w+"-d"+di];
+      t+='<td>'+(dt?'<div class="ptm">'+dt+'</div>':'<div class="pet">ساعت : دقیقه</div>')+'</td></tr>';
+    });
+    t+='</tbody></table>';
+    if(showNotes&&list.length){
+      t+='<div class="pn"><h3>توضیحات درس‌ها</h3>';
+      list.forEach(function(x){t+='<div style="margin:1mm 0">• '+x.d+' — '+esc(x.s)+' (پارت '+x.p+'): '+esc(x.txt)+'</div>';});
+      t+='</div>';
+    }
+    t+='</div></div>';html+=t;
+  });
+  return html;
+}
+function makePdf(){
+  var scope=$("pScope").value,mode=$("pMode").value,showNotes=$("pNotes").value==="yes";
+  var weeks=[S.week];
+  if(scope==="all"){var f=Object.keys(S.weeks).filter(weekHasData).sort();if(f.length)weeks=f;}
+  $("print").innerHTML=buildPrint(weeks,mode,showNotes);
+  $("ovPdf").classList.remove("open");
+  setTimeout(function(){window.print();},250);
+}
+addEventListener("afterprint",function(){$("print").innerHTML="";});
+
+/* ---------- پشتیبان‌گیری ---------- */
+$("btnExport").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="biztino-backup-"+dateStr()+".json";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+  toast("فایل پشتیبان ساخته شد");
+});
+$("btnImport").addEventListener("click",function(){$("fileInput").click();});
+$("fileInput").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var r=JSON.parse(rd.result);
+      if(!r||!r.weeks)throw 0;
+      S=migrate(r);save();
+      $("cols").value=S.cols;$("pref").value=S.pref;$("name").value=S.name||"";
+      document.body.classList.toggle("fin",S.finalized);
+      var btn=$("btnState");
+      if(S.finalized){btn.textContent="ویرایش";btn.className="btn ed";}
+      else{btn.textContent="نهایی‌کردن برنامه";btn.className="btn fin";}
+      selected=null;renderDock();renderGrid();toast("بازگردانی انجام شد");
+    }catch(err){toast("فایل پشتیبان معتبر نیست");}
+  };
+  rd.readAsText(f);
+  e.target.value="";
+});
+
+/* ---------- رویدادها ---------- */
+$("btnApply").addEventListener("click",function(){S.cols=Math.max(1,Math.min(14,+$("cols").value||6));S.pref=$("pref").value;save();renderGrid();toast("جدول به‌روز شد");});
+$("wPrev").addEventListener("click",function(){goWeek(wid(addD(wdate(S.week),-7)));});
+$("wNext").addEventListener("click",function(){goWeek(wid(addD(wdate(S.week),7)));});
+$("wLabel").addEventListener("click",function(){goWeek(wid(sat(today())));});
+(function now(){var d=today();$("now").textContent=(FA?dayName(d)+" "+jal(d)+" "+jyear(d):jal(d,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))+" • "+new Date().toLocaleTimeString(LOC,{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});setTimeout(now,1000);})();
+$("btnClear").addEventListener("click",function(){if(confirm("کل برنامه این هفته پاک شود؟")){S.weeks[S.week]={};dropNotes(S.week);save();renderGrid();toast("پاک شد");}});
+$("btnCopy").addEventListener("click",function(){var p=wid(addD(wdate(S.week),-7));if(!weekHasData(p)){toast("هفته قبلی خالی است");return;}dropNotes(S.week);S.weeks[S.week]=JSON.parse(JSON.stringify(S.weeks[p]));save();renderGrid();toast("کپی شد");});
+$("btnAdd").addEventListener("click",function(){var n=prompt("نام درس جدید:");if(!n)return;S.subs.push({n:n.trim(),c:PAL[S.subs.length%PAL.length]});save();renderDock();toast("اضافه شد");});
+$("btnSedit").addEventListener("click",function(){sedit=!sedit;document.body.classList.toggle("sedit",sedit);toast(sedit?"حالت حذف درس روشن":"حالت حذف خاموش");});
+$("name").addEventListener("input",function(e){S.name=e.target.value;save();});
+$("btnState").addEventListener("click",function(){
+  if(S.finalized){setFinalized(false);toast("حالت ویرایش باز شد");}
+  else{$("ovConfirm").classList.add("open");}
+});
+$("btnConfirmFin").addEventListener("click",function(){$("ovConfirm").classList.remove("open");setFinalized(true);toast("برنامه نهایی شد");});
+$("btnCancelFin").addEventListener("click",function(){$("ovConfirm").classList.remove("open");});
+$("btnSaveTime").addEventListener("click",saveTime);
+$("btnClearTime").addEventListener("click",clearTime);
+$("btnCloseTime").addEventListener("click",function(){$("ovTime").classList.remove("open");});
+$("btnSw").addEventListener("click",function(){
+  if(!timeTarget)return;
+  if(runMatch(timeTarget.kind,timeTarget.key)){
+    pauseRun();
+    var val=timeTarget.kind==="part"?S.times[timeTarget.key]:S.daytimes[timeTarget.key];
+    if(val){var pp=val.split(":");$("tHour").value=+pp[0];$("tMin").value=+pp[1];}
+    renderGrid();updateSwUi();toast("زمان ثبت شد");
+  }else{
+    if(S.run)pauseRun();
+    var h=+$("tHour").value||0,m=+$("tMin").value||0;
+    startRun(timeTarget.kind,timeTarget.key,h*3600+m*60);
+    renderGrid();updateSwUi();toast("کرنومتر شروع شد");
+  }
+});
+$("btnSumParts").addEventListener("click",sumParts);
+document.querySelectorAll(".qt button[data-t]").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.t.split(":");$("tHour").value=+p[0];$("tMin").value=+p[1];});});
+$("btnSaveNote").addEventListener("click",saveNote);
+$("btnClearNote").addEventListener("click",clearNote);
+$("btnCloseNote").addEventListener("click",function(){$("ovNote").classList.remove("open");});
+var openPdf=function(){$("ovPdf").classList.add("open");};
+$("btnPdf").addEventListener("click",openPdf);
+$("btnPdfTop").addEventListener("click",openPdf);
+$("btnMakePdf").addEventListener("click",makePdf);
+$("btnClosePdf").addEventListener("click",function(){$("ovPdf").classList.remove("open");});
+$("btnHelp").addEventListener("click",function(){$("ovHelp").classList.add("open");});
+$("btnCloseHelp").addEventListener("click",function(){$("ovHelp").classList.remove("open");});
+document.querySelectorAll(".ov").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o)o.classList.remove("open");});});
+document.addEventListener("gesturestart",function(e){e.preventDefault();});
+
+/* ---------- شروع ---------- */
+$("cols").value=S.cols;$("pref").value=S.pref;$("name").value=S.name||"";
+renderDock();
+if(S.finalized){document.body.classList.add("fin");$("btnState").textContent="ویرایش";$("btnState").className="btn ed";}
+renderGrid();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+<script>(function(){var D={"بیستینو": ["bizttino", "bizttino", "bizttino", "bizttino", "비스티노", "ビスティノ"], "برنامه‌ریزی هفتگی بیستینو": ["bizttino weekly planner", "bizttino 周计划", "bizttino साप्ताहिक योजना", "Недельный план bizttino", "bizttino 주간 플래너", "bizttino 週間プランナー"], "لوگو": ["Logo"], "نام و نام خانوادگی": ["Full name", "姓名", "पूरा नाम", "Имя и фамилия", "이름", "氏名"], "نام خود را بنویسید": ["Type your name", "输入姓名", "अपना नाम लिखें", "Введите имя", "이름 입력", "名前を入力"], "افزودن درس": ["Add subject", "添加科目", "विषय जोड़ें", "Добавить предмет", "과목 추가", "科目を追加"], "حذف درس": ["Delete subject", "删除科目", "विषय हटाएँ", "Удалить предмет", "과목 삭제", "科目を削除"], "راهنما و پشتیبان": ["Help & backup", "帮助与备份", "सहायता और बैकअप", "Справка и копия", "도움말·백업", "ヘルプとバックアップ"], "پارت‌ها": ["Parts", "节数", "भाग", "Части", "파트 수", "コマ数"], "عنوان": ["Label", "名称", "नाम", "Название", "이름", "名称"], "پارت": ["Part", "节", "भाग", "Часть", "파트", "コマ"], "زنگ": ["Period", "课时", "घंटी", "Урок", "교시", "時限"], "بازه": ["Slot", "时段", "स्लॉट", "Интервал", "시간대", "枠"], "جلسه": ["Session", "场次", "सत्र", "Сессия", "세션", "回"], "اعمال": ["Apply", "应用", "लागू करें", "Применить", "적용", "適用"], "نهایی‌کردن برنامه": ["Finalize", "锁定计划", "अंतिम करें", "Завершить", "확정", "確定"], "هفته قبل": ["Previous week", "上一周", "पिछला सप्ताह", "Прошлая неделя", "지난주", "前の週"], "هفته بعد": ["Next week", "下一周", "अगला सप्ताह", "Следующая неделя", "다음 주", "次の週"], "کپی هفته قبل": ["Copy last week", "复制上周", "पिछला सप्ताह कॉपी करें", "Копировать прошлую", "지난주 복사", "前週をコピー"], "پاک‌کردن": ["Clear", "清空", "साफ़ करें", "Очистить", "지우기", "消去"], "برنامه نهایی و قفل است": ["Plan is final and locked", "计划已锁定", "योजना लॉक है", "План закреплён", "계획 확정됨", "計画は確定済み"], "دانلود": ["Download", "下载", "डाउनलोड", "Скачать", "다운로드", "ダウンロード"], "درس‌ها": ["Subjects", "科目", "विषय", "Предметы", "과목", "科目"], "بستن": ["Close", "关闭", "बंद करें", "Закрыть", "닫기", "閉じる"], "ثبت زمان مطالعه": ["Log study time", "记录学习时间", "पढ़ाई का समय", "Время учёбы", "공부 시간 기록", "学習時間の記録"], "زمان را دستی وارد کن یا با کرنومتر زنده بشمار. بعد از ثبت با اعداد پهن سفید نمایش داده می‌شود": ["Enter the time or use the stopwatch. Saved time appears in white"], "ساعت": ["Hours", "小时", "घंटे", "Часы", "시간", "時間"], "دقیقه": ["Minutes", "分钟", "मिनट", "Минуты", "분", "分"], "شروع کرنومتر": ["Start stopwatch", "开始计时", "स्टॉपवॉच शुरू", "Запустить секундомер", "스톱워치 시작", "計測開始"], "جمع زمان درس‌ها": ["Sum lesson times", "合计课程时间", "पाठ समय जोड़ें", "Сумма уроков", "과목 시간 합산", "科目時間を合計"], "ثبت زمان": ["Save time", "保存时间", "समय सहेजें", "Сохранить время", "시간 저장", "時間を保存"], "انصراف": ["Cancel", "取消", "रद्द करें", "Отмена", "취소", "キャンセル"], "توضیحات درس": ["Lesson notes", "课程备注", "पाठ नोट", "Заметки", "수업 메모", "メモ"], "بعد از ذخیره، ستاره سفید درخشان روی گوشه مکعب ظاهر می‌شود": ["After saving, a white star appears on the block"], "نوع کار": ["Task type", "任务类型", "कार्य प्रकार", "Тип задания", "작업 유형", "種類"], "توضیحات این پارت": ["Notes for this part", "本节备注", "इस भाग के नोट", "Заметки к части", "파트 메모", "このコマのメモ"], "مثلاً: تمرین‌های": ["e.g. exercises"], "تا": ["to", "至", "से", "–", "~", "〜"], "فصل سوم، مرور نکات آزمون…": ["chapter 3, review test points…"], "ذخیره": ["Save", "保存", "सहेजें", "Сохранить", "저장", "保存"], "حذف توضیحات": ["Delete note", "删除备注", "नोट हटाएँ", "Удалить заметку", "메모 삭제", "メモを削除"], "نهایی‌کردن هیچ اطلاعاتی را پاک نمی‌کند؛ فقط چیدمان قفل می‌شود": ["Finalizing erases nothing; it only locks the layout"], "نوار درس‌ها مخفی می‌شود": ["The subject bar is hidden"], "جابه‌جایی و حذف بسته می‌شود": ["Moving and deleting are disabled"], "روی هر درس، دکمهٔ ثبت زمان و کرنومتر فعال می‌شود": ["Each lesson gets a time and stopwatch button"], "ستون «زمان نهایی مطالعه» فعال می‌شود": ["The daily total column is enabled"], "لمس درس، توضیحات آن را باز می‌کند": ["Tap a lesson to open its notes"], "با دکمه «ویرایش» همه‌چیز برمی‌گردد": ["“Edit” brings everything back"], "نهایی کن": ["Finalize now", "确认锁定", "अंतिम करें", "Подтвердить", "확정하기", "確定する"], "و پرینت": ["and print"], "خروجی": ["Export"], "افقی ساخته می‌شود. در اندروید «": ["landscape. On Android tap “"], "و در آیفون": ["and on iPhone"], "را بزن": [""], "هفته‌های خروجی": ["Weeks to export"], "فقط هفته فعلی": ["This week only"], "همه هفته‌های پرشده": ["All filled weeks"], "نوع چاپ": ["Print style"], "رنگی": ["Color", "彩色", "रंगीन", "Цветной", "컬러", "カラー"], "کم‌مصرف و مناسب پرینتر": ["Ink saver"], "توضیحات درس‌ها": ["Lesson notes"], "توضیحات هم چاپ شود": ["Print notes too"], "فقط ستاره": ["Stars only"], "ساخت": ["Create", "生成", "बनाएँ", "Создать", "만들기", "作成"], "شنبه": ["Saturday", "星期六", "शनिवार", "Суббота", "토요일", "土曜日"], "یک‌شنبه": ["Sunday", "星期日", "रविवार", "Воскресенье", "일요일", "日曜日"], "دوشنبه": ["Monday", "星期一", "सोमवार", "Понедельник", "월요일", "月曜日"], "سه‌شنبه": ["Tuesday", "星期二", "मंगलवार", "Вторник", "화요일", "火曜日"], "چهارشنبه": ["Wednesday", "星期三", "बुधवार", "Среда", "수요일", "水曜日"], "پنج‌شنبه": ["Thursday", "星期四", "गुरुवार", "Четверг", "목요일", "木曜日"], "جمعه": ["Friday", "星期五", "शुक्रवार", "Пятница", "금요일", "金曜日"], "ریاضی": ["Math", "数学", "गणित", "Математика", "수학", "数学"], "فارسی": ["Persian", "波斯语", "फ़ारसी", "Персидский", "페르시아어", "ペルシア語"], "هندسه": ["Geometry", "几何", "ज्यामिति", "Геометрия", "기하", "幾何"], "گسسته": ["Discrete math", "离散数学", "विविक्त गणित", "Дискретка", "이산수학", "離散数学"], "زبان": ["Language", "外语", "भाषा", "Язык", "외국어", "語学"], "عربی": ["Arabic", "阿拉伯语", "अरबी", "Арабский", "아랍어", "アラビア語"], "دینی": ["Religion", "宗教", "धर्म", "Религия", "종교", "宗教"], "زیست": ["Biology", "生物", "जीव विज्ञान", "Биология", "생물", "生物"], "شیمی": ["Chemistry", "化学", "रसायन", "Химия", "화학", "化学"], "فیزیک": ["Physics", "物理", "भौतिकी", "Физика", "물리", "物理"], "حافظه پر است": ["Storage is full"], "آزمون ماز": ["Maz exam", "Maz 考试", "Maz परीक्षा", "Экзамен Maz", "Maz 시험", "Maz 試験"], "برای کوچک و بزرگ شدن، روی جدول بزن": ["Tap the table to zoom"], "بودجه‌بندی آزمون": ["Exam syllabus"], "آزمون‌های ماز": ["Maz exams"], "با لمس هر تاریخ به همان هفته می‌روی": ["Tap a date to open that week"], "هفتهٔ جاری": ["This week"], "روز": ["Day", "日期", "दिन", "День", "요일", "曜日"], "زمان نهایی": ["Daily total"], "مطالعه": ["study"], "در حال شمارش": ["Counting"], "زمان نهایی مطالعه": ["Total study time", "学习总时间", "कुल पढ़ाई समय", "Всего учёбы", "총 공부 시간", "合計学習時間"], "خالی": ["Empty", "空", "खाली", "Пусто", "비어 있음", "空き"], "حذف شد": ["removed"], "زمان": ["Time", "时间", "समय", "Время", "시간", "時間"], "زمان مطالعه": ["Study time"], "ثبت شد": ["saved"], "روی یکی از خانه‌های جدول رها کن": ["Drop it on a slot"], "جابه‌جا شد": ["Moved"], "انتخاب شد، روی خانه خالی بزن": ["selected, tap an empty slot"], "پارت چیده شده": ["parts planned"], "خوانده شده": ["read"], "خانه خالی": ["empty slots"], "انتخاب شده، روی خانه خالی بزن": ["selected, tap an empty slot"], "توقف و ثبت": ["Stop & save", "停止并保存", "रोकें और सहेजें", "Стоп и сохранить", "정지 후 저장", "停止して保存"], "زمان ثبت شد": ["Time saved"], "زمان پاک شد": ["Time cleared"], "هنوز زمانی برای درس‌های این روز ثبت نشده": ["No lesson times for this day yet"], "مجموع درس‌ها": ["Lessons total"], "ساعت و": ["h and"], "تست": ["Test", "测试", "टेस्ट", "Тест", "테스트", "テスト"], "ویدیو": ["Video", "视频", "वीडियो", "Видео", "영상", "動画"], "مرور": ["Review", "复习", "दोहराव", "Повтор", "복습", "復習"], "خوانده شد": ["Done", "已完成", "पूरा हुआ", "Выполнено", "완료", "完了"], "علامت خوانده‌شده": ["Mark as done", "标为完成", "पूरा चिह्नित करें", "Отметить", "완료 표시", "完了にする"], "توضیحات": ["Notes", "备注", "नोट", "Заметки", "메모", "メモ"], "توضیحات ذخیره شد": ["Note saved"], "توضیحات حذف شد": ["Note deleted"], "ویرایش": ["Edit", "编辑", "संपादित करें", "Изменить", "편집", "編集"], "برنامه هفتگی بیستینو": ["bizttino weekly plan"], "ساعت : دقیقه": ["hours : minutes"], "فایل پشتیبان ساخته شد": ["Backup file created"], "بازگردانی انجام شد": ["Restore complete"], "فایل پشتیبان معتبر نیست": ["Invalid backup file"], "جدول به‌روز شد": ["Table updated"], "کل برنامه این هفته پاک شود؟": ["Clear this whole week?"], "پاک شد": ["Cleared"], "هفته قبلی خالی است": ["Last week is empty"], "کپی شد": ["Copied"], "نام درس جدید": ["New subject name"], "اضافه شد": ["added"], "حالت حذف درس روشن": ["Delete mode on"], "حالت حذف خاموش": ["Delete mode off"], "حالت ویرایش باز شد": ["Edit mode on"], "برنامه نهایی شد": ["Plan finalized"], "کرنومتر شروع شد": ["Stopwatch started"], "راهنمای برنامه": ["App guide", "使用指南", "ऐप गाइड", "Руководство", "사용 안내", "使い方"], "پشتیبان‌گیری (مهم)": ["Backup (important)", "备份（重要）", "बैकअप", "Резервная копия", "백업", "バックアップ"], "داده‌ها فقط روی همین گوشی ذخیره می‌شود. برای جابه‌جایی به گوشی دیگر یا جلوگیری از گم‌شدن، یک فایل پشتیبان بگیر.": ["Data is stored only on this phone. Save a backup file to move it or avoid losing it."], "ذخیره فایل پشتیبان": ["Save backup", "保存备份", "बैकअप सहेजें", "Сохранить копию", "백업 저장", "バックアップ保存"], "بازگردانی از فایل": ["Restore from file", "从文件恢复", "फ़ाइल से लौटाएँ", "Восстановить", "파일에서 복원", "ファイルから復元"], "برای نصب آفلاین، کنار": ["For offline install, next to"], "دو فایل": ["create the two files"], "و": ["and"], "بساز. هر بار فایل را عوض کردی عدد نسخه را بالا ببر.": ["Raise the version number each time you change the file."], "متوجه شدم": ["Got it", "知道了", "समझ गया", "Понятно", "확인", "OK"]},H={"en": ["Home: type your name; + adds a subject, ✎ turns on delete mode.", "Toolbar: set the number of parts (1–14) and their label, then Apply.", "Weeks: use the arrows.", "Planning: tap a subject, then an empty slot, or drag it there. Drag blocks to move them; × deletes.", "Notes: tap a lesson to write notes, pick Test, Video or Review, and mark it done. A star means it has a note.", "Finalize locks the layout and erases nothing. Edit unlocks it.", "Time: after finalizing, each lesson has a time button. Type the time or use the stopwatch.", "Daily total: tap the last column; you can sum that day’s lesson times.", "PDF: choose this week or all, color or ink saver, with or without notes, then Save as PDF."], "fa": ["صفحهٔ اصلی: نامت را بنویس؛ + درس اضافه می‌کند و ✎ حالت حذف را روشن می‌کند.", "نوار ابزار: تعداد پارت‌ها (۱ تا ۱۴) و عنوانشان را انتخاب کن و «اعمال» را بزن.", "هفته‌ها: با فلش‌ها جابه‌جا شو.", "چیدن: درس را بزن و بعد خانهٔ خالی را، یا آن را بکش. مکعب‌ها با کشیدن جابه‌جا و با × حذف می‌شوند.", "توضیحات: روی درس بزن، متن بنویس، تست، ویدیو یا مرور را انتخاب و خوانده‌شدن را ثبت کن. ستاره یعنی توضیح دارد.", "«نهایی‌کردن» چیدمان را قفل می‌کند و چیزی پاک نمی‌شود. «ویرایش» قفل را باز می‌کند.", "زمان: بعد از نهایی‌کردن هر درس دکمهٔ زمان دارد؛ دستی وارد کن یا با کرنومتر بشمار.", "زمان روز: روی ستون آخر بزن؛ می‌توانی زمان درس‌های همان روز را جمع کنی.", "PDF: هفتهٔ فعلی یا همه، رنگی یا کم‌مصرف، با یا بدون توضیحات، سپس Save as PDF."]},i={en:0,zh:1,hi:2,ru:3,ko:4,ja:5}[LANG];
+document.getElementById("hl").innerHTML=(H[LANG]||H.en).map(function(t){return "<li>"+t+"</li>";}).join("");
+var sel=document.getElementById("lang");sel.value=LANG;sel.onchange=function(){localStorage.setItem("bz.lang",sel.value);location.reload();};
+if(LANG==="fa")return;
+var nm=document.getElementById("name");nm.dir="ltr";nm.style.fontSize="11px";
+var L="\u0621-\u06ef\u06fa-\u06ff\u200c",keys=Object.keys(D).sort(function(a,b){return b.length-a.length;}).map(function(k){return [new RegExp("(^|[^"+L+"])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?!["+L+"])","g"),D[k][i]!==undefined?D[k][i]:D[k][0]];});
+function tr(s){if(!/[\u0600-\u06ff]/.test(s))return s;keys.forEach(function(k){s=s.replace(k[0],function(m,p){return p+k[1];});});return s.replace(/؟/g,"?").replace(/،/g,",").replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c);});}
+function walk(n){if(n.nodeType===3){var p=n.parentNode;if(!p||p.closest('script,style,#lang,textarea,[class*="pn"]')||(p.isContentEditable&&document.activeElement===p))return;var v=tr(n.nodeValue);if(v!==n.nodeValue){n.nodeValue=v;p.dataset.tr=p.textContent;}}
+else if(n.nodeType===1){["placeholder","title","aria-label","alt"].forEach(function(a){var x=n.getAttribute(a);if(x&&tr(x)!==x)n.setAttribute(a,tr(x));});n.childNodes.forEach(walk);}}
+var c=window.confirm.bind(window);window.confirm=function(m){return c(tr(m));};
+walk(document.body);document.title=tr(document.title);
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="childList")m.addedNodes.forEach(walk);else walk(m.target);});}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","title"]});})();</script>
+</body>
+</html>
