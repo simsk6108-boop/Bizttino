@@ -1,0 +1,63 @@
+{
+  "name": "bizttino",
+  "version": "1.0.0",
+  "description": "bizttino — weekly study planner for Android, Windows, macOS and Linux",
+  "main": "app/main.js",
+  "author": "bizttino team",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/generate-icon.mjs",
+    "dist:linux": "npm run icon && electron-builder --linux AppImage --x64",
+    "dist:win": "npm run icon && electron-builder --win portable --x64",
+    "dist:mac": "npm run icon && electron-builder --mac dmg --universal",
+    "cap:sync": "npm run icon && node scripts/prepare-www.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^24.13.3",
+    "sharp": "^0.33.5"
+  },
+  "build": {
+    "appId": "com.bizttino.app",
+    "productName": "bizttino",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "artifactName": "bizttino-${version}-linux-x64.${ext}"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "bizttino-${version}-windows-x64.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null,
+      "artifactName": "bizttino-${version}-macos-universal.${ext}"
+    }
+  }
+}
